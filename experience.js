@@ -19,3 +19,5 @@ function loop(t){frame=0;if(!visible||document.hidden||reduced()){draw(t);last=0
 function restart(){if(frame)cancelAnimationFrame(frame);frame=0;last=0;draw(0);if(visible&&!document.hidden&&!reduced())frame=requestAnimationFrame(loop)}
 new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;restart()}).observe(canvas);document.addEventListener("visibilitychange",restart);document.addEventListener("signal-motion-change",restart);restart();
 })();
+// Source-hosted image enhancement. No visual dependency for the learning content.
+(()=>{for(const img of document.querySelectorAll('.world-image')){const f=img.closest('.game-media');const ready=()=>{f.dataset.state=img.naturalWidth>0?'ready':'failed'};img.addEventListener('load',ready);img.addEventListener('error',()=>{f.dataset.state='failed'});if(img.complete)ready();}for(const link of document.querySelectorAll('[data-world-link]')){link.addEventListener('click',()=>{const all=document.querySelector('[data-game-filter="all"]');if(all&&all.getAttribute('aria-pressed')!=='true')all.click();});}})();
